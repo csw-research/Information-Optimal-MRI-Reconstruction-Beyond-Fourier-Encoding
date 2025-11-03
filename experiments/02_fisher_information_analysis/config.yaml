@@ -1,0 +1,27 @@
+# Fisher Information Analysis Configuration
+
+experiment:
+  name: "fisher_information_analysis"
+  description: "Compare Fisher Information for different encoding bases"
+  output_dir: "experiments/02_fisher_information_analysis/results"
+
+phantom:
+  type: "brain"
+  size: 64  # Smaller size for FIM computation
+
+encoding:
+  bases:
+    - fourier
+    - kl
+  n_kl_components: 500
+
+analysis:
+  metric: "trace"  # Options: trace, top_eigenvalue, determinant
+  n_samples_trace: 100  # For stochastic trace estimation
+  noise_variance: 0.01
+
+kl_training:
+  n_training_samples: 50
+  phantom_type: "brain"
+
+random_seed: 42

@@ -1,0 +1,29 @@
+# Fourier Baseline Experiment Configuration
+
+experiment:
+  name: "fourier_baseline"
+  description: "Baseline Fourier encoding and reconstruction"
+  output_dir: "experiments/01_fourier_baseline/results"
+
+phantom:
+  type: "shepp_logan"  # Options: shepp_logan, brain, parametric
+  size: 256
+
+simulation:
+  n_samples: 100
+  noise_levels: [0.01, 0.02, 0.05, 0.1]  # Noise standard deviations
+
+encoding:
+  type: "fourier"
+  sampling_pattern: "cartesian"  # Options: cartesian, radial, spiral
+  acceleration_factors: [1, 2, 4, 8, 16]
+
+reconstruction:
+  method: "ifft"  # Simple inverse FFT
+
+metrics:
+  - psnr
+  - ssim
+  - nmse
+
+random_seed: 42
